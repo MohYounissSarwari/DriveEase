@@ -1,0 +1,87 @@
+flowchart TD
+
+    A[App.jsx]
+
+    A --> B[AuthContext]
+
+    A --> C[React Router]
+
+    C --> D[Public Pages]
+
+    C --> E[Admin Pages]
+
+    C --> F[Vehicle Manager Pages]
+
+    C --> G[Customer Pages]
+
+
+    D --> D1[Login]
+
+    D --> D2[Register]
+
+    D --> D3[Browse Vehicles]
+
+    D --> D4[Vehicle Details]
+
+
+    E --> E1[Admin Dashboard]
+
+    E --> E2[Users]
+
+    E --> E3[Vehicles]
+
+    E --> E4[Rental Requests]
+
+
+    F --> F1[Manager Dashboard]
+
+    F --> F2[My Vehicles]
+
+    F --> F3[Rental Requests]
+
+
+    G --> G1[Customer Dashboard]
+
+    G --> G2[Browse Vehicles]
+
+    G --> G3[Vehicle Details]
+
+    G --> G4[My Rentals]
+
+
+    E1 --> H[DashboardLayout]
+
+    E2 --> H
+
+    E3 --> H
+
+    E4 --> H
+
+
+    F1 --> I[DashboardLayout]
+
+    F2 --> I
+
+    F3 --> I
+
+
+    G1 --> J[DashboardLayout]
+
+    G2 --> J
+
+    G3 --> J
+
+    G4 --> J
+
+
+    H --> H1[Sidebar]
+
+    H --> H2[Navbar]
+
+    I --> I1[Sidebar]
+
+    I --> I2[Navbar]
+
+    J --> J1[Sidebar]
+
+    J --> J2[Navbar]

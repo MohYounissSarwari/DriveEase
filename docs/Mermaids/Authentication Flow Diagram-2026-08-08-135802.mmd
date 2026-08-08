@@ -1,0 +1,74 @@
+flowchart TD
+
+    A[User Opens Login Page]
+
+    B[Enter Email and Password]
+
+    C[React Frontend]
+
+    D[POST /api/auth/login]
+
+    E[Express Backend]
+
+    F[Find User in PostgreSQL]
+
+    G{User Exists?}
+
+    H[Return Invalid Credentials]
+
+    I[Compare Password with bcrypt]
+
+    J{Password Correct?}
+
+    K[Generate JWT Token]
+
+    L[Return JWT Token]
+
+    M[Store Token in LocalStorage]
+
+    N[Access Protected Route]
+
+    O[Authenticate Middleware]
+
+    P{Valid JWT?}
+
+    Q[401 Unauthorized]
+
+    R[Role Authorization Middleware]
+
+    S{Correct Role?}
+
+    T[403 Forbidden]
+
+    U[Access Requested Resource]
+
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+
+    G -- No --> H
+    G -- Yes --> I
+
+    I --> J
+
+    J -- No --> H
+    J -- Yes --> K
+
+    K --> L
+    L --> M
+    M --> N
+
+    N --> O
+    O --> P
+
+    P -- No --> Q
+    P -- Yes --> R
+
+    R --> S
+
+    S -- No --> T
+    S -- Yes --> U

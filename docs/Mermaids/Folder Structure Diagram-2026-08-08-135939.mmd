@@ -1,0 +1,85 @@
+flowchart TD
+
+    A[DriveEase Project]
+
+    A --> B[frontend]
+
+    A --> C[backend]
+
+    A --> D[docs]
+
+    A --> E[README.md]
+
+
+    B --> B1[src]
+
+    B1 --> B2[components]
+
+    B1 --> B3[pages]
+
+    B1 --> B4[layouts]
+
+    B1 --> B5[services]
+
+    B1 --> B6[context]
+
+    B1 --> B7[App.jsx]
+
+    B1 --> B8[main.jsx]
+
+
+    B3 --> B31[admin]
+
+    B3 --> B32[manager]
+
+    B3 --> B33[customer]
+
+
+    C --> C1[config]
+
+    C --> C2[controllers]
+
+    C --> C3[middleware]
+
+    C --> C4[models]
+
+    C --> C5[routes]
+
+    C --> C6[uploads]
+
+    C --> C7[server.js]
+
+
+    C2 --> C21[authController.js]
+
+    C2 --> C22[vehicleController.js]
+
+    C2 --> C23[rentalController.js]
+
+    C2 --> C24[adminController.js]
+
+
+    C3 --> C31[authMiddleware.js]
+
+    C3 --> C32[roleMiddleware.js]
+
+
+    C4 --> C41[User.js]
+
+    C4 --> C42[Vehicle.js]
+
+    C4 --> C43[Rental.js]
+
+
+    C5 --> C51[authRoutes.js]
+
+    C5 --> C52[vehicleRoutes.js]
+
+    C5 --> C53[rentalRoutes.js]
+
+    C5 --> C54[adminRoutes.js]
+
+
+    D --> D1[diagrams]
+
+    D --> D2[project-report]

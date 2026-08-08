@@ -1,0 +1,59 @@
+flowchart LR
+
+    Admin((Administrator))
+    Manager((Vehicle Manager))
+    Customer((Customer))
+
+    System[DriveEase Vehicle Rental System]
+
+    Admin --> A1[Login]
+    Admin --> A2[Manage Users]
+    Admin --> A3[Manage Vehicles]
+    Admin --> A4[View Rental Requests]
+    Admin --> A5[Approve Rental Request]
+    Admin --> A6[Reject Rental Request]
+    Admin --> A7[View Dashboard Statistics]
+
+    Manager --> M1[Login]
+    Manager --> M2[Add Vehicle]
+    Manager --> M3[Edit Vehicle]
+    Manager --> M4[Delete Vehicle]
+    Manager --> M5[Upload Vehicle Image]
+    Manager --> M6[View Rental Requests]
+    Manager --> M7[View Dashboard]
+
+    Customer --> C1[Register]
+    Customer --> C2[Login]
+    Customer --> C3[Browse Vehicles]
+    Customer --> C4[Search Vehicles]
+    Customer --> C5[Filter Vehicles]
+    Customer --> C6[View Vehicle Details]
+    Customer --> C7[Submit Rental Request]
+    Customer --> C8[View Rental History]
+    Customer --> C9[View Dashboard]
+
+    A1 --- System
+    A2 --- System
+    A3 --- System
+    A4 --- System
+    A5 --- System
+    A6 --- System
+    A7 --- System
+
+    M1 --- System
+    M2 --- System
+    M3 --- System
+    M4 --- System
+    M5 --- System
+    M6 --- System
+    M7 --- System
+
+    C1 --- System
+    C2 --- System
+    C3 --- System
+    C4 --- System
+    C5 --- System
+    C6 --- System
+    C7 --- System
+    C8 --- System
+    C9 --- System

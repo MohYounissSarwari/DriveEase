@@ -1,0 +1,52 @@
+flowchart TD
+
+    A[User]
+
+    B[React Frontend]
+
+    C[Axios]
+
+    D[Express Router]
+
+    E[JWT Authentication Middleware]
+
+    F[Role Authorization Middleware]
+
+    G[Controller]
+
+    H[Sequelize Model]
+
+    I[(PostgreSQL Database)]
+
+    J[JSON Response]
+
+    K[React UI Update]
+
+
+    A --> B
+
+    B --> C
+
+    C -->|GET / POST / PUT / PATCH / DELETE| D
+
+    D --> E
+
+    E --> F
+
+    F --> G
+
+    G --> H
+
+    H --> I
+
+    I --> H
+
+    H --> G
+
+    G --> J
+
+    J --> C
+
+    C --> K
+
+    K --> A

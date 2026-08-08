@@ -1,0 +1,29 @@
+flowchart LR
+
+    A[Customer / Vehicle Manager / Administrator]
+
+    A --> B[Web Browser]
+
+    B --> C[React Frontend]
+
+    C --> D[Axios]
+
+    D -->|HTTP REST API| E[Express.js Backend]
+
+    E --> F[Authentication]
+
+    E --> G[Authorization]
+
+    E --> H[Business Logic]
+
+    H --> I[Sequelize ORM]
+
+    I --> J[(PostgreSQL Database)]
+
+    E --> K[Multer]
+
+    K --> L[Vehicle Image Storage]
+
+    J --> E
+    E --> D
+    D --> C

@@ -1,0 +1,36 @@
+sequenceDiagram
+
+    actor User
+
+    participant React as React Frontend
+    participant API as Express Backend
+    participant Auth as Auth Controller
+    participant DB as PostgreSQL Database
+
+    User->>React: Enter email and password
+
+    React->>API: POST /api/auth/login
+
+    API->>Auth: Process login request
+
+    Auth->>DB: Find user by email
+
+    DB-->>Auth: User data
+
+    Auth->>Auth: Compare password using bcrypt
+
+    alt Invalid credentials
+
+        Auth-->>API: 401 Unauthorized
+        API-->>React: Login failed
+        React-->>User: Display error message
+
+    else Valid credentials
+
+        Auth->>Auth: Generate JWT
+        Auth-->>API: JWT token
+        API-->>React: 200 OK + JWT
+        React->>React: Store JWT
+        React-->>User: Redirect to dashboard
+
+    end

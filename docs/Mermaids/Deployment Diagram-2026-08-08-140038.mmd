@@ -1,0 +1,40 @@
+flowchart TD
+
+    A[Customer]
+
+    B[Vehicle Manager]
+
+    C[Administrator]
+
+    A --> D[Web Browser]
+
+    B --> D
+
+    C --> D
+
+
+    D --> E[React Frontend]
+
+    E -->|HTTP / REST API| F[Node.js + Express Backend]
+
+
+    F --> G[JWT Authentication]
+
+    F --> H[Role Authorization]
+
+    F --> I[Business Logic]
+
+    I --> J[Sequelize ORM]
+
+    J --> K[(PostgreSQL Database)]
+
+    F --> L[Multer File Upload]
+
+    L --> M[Vehicle Image Storage]
+
+
+    K --> K1[Users]
+
+    K --> K2[Vehicles]
+
+    K --> K3[Rentals]

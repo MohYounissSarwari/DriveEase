@@ -1,0 +1,50 @@
+sequenceDiagram
+
+    actor Customer
+
+    participant React as React Frontend
+    participant API as Express Backend
+    participant Auth as Authentication Middleware
+    participant Rental as Rental Controller
+    participant DB as PostgreSQL Database
+
+    Customer->>React: Select vehicle and dates
+
+    React->>API: POST /api/rentals
+
+    API->>Auth: Verify JWT
+
+    Auth-->>API: Customer authenticated
+
+    API->>Rental: Create rental request
+
+    Rental->>DB: Find vehicle
+
+    DB-->>Rental: Vehicle information
+
+    Rental->>Rental: Validate rental dates
+
+    Rental->>DB: Check overlapping approved rentals
+
+    alt Vehicle already booked
+
+        DB-->>Rental: Existing booking found
+        Rental-->>API: 400 Bad Request
+        API-->>React: Vehicle already booked
+        React-->>Customer: Display booking conflict
+
+    else Vehicle available
+
+        DB-->>Rental: No overlapping booking
+
+        Rental->>DB: Create rental
+
+        DB-->>Rental: Rental created
+
+        Rental-->>API: 201 Created
+
+        API-->>React: Rental request submitted
+
+        React-->>Customer: Display Pending status
+
+    end

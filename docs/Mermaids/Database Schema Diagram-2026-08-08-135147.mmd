@@ -1,0 +1,39 @@
+flowchart TD
+
+    A[(PostgreSQL Database)]
+
+    A --> B[Users Table]
+    A --> C[Vehicles Table]
+    A --> D[Rentals Table]
+
+    B --> B1[id PK]
+    B --> B2[fullName]
+    B --> B3[email]
+    B --> B4[password]
+    B --> B5[role]
+
+    C --> C1[id PK]
+    C --> C2[name]
+    C --> C3[brand]
+    C --> C4[model]
+    C --> C5[year]
+    C --> C6[category]
+    C --> C7[transmission]
+    C --> C8[fuelType]
+    C --> C9[dailyPrice]
+    C --> C10[availability]
+    C --> C11[description]
+    C --> C12[image]
+    C --> C13[managerId FK]
+
+    D --> D1[id PK]
+    D --> D2[customerId FK]
+    D --> D3[vehicleId FK]
+    D --> D4[startDate]
+    D --> D5[endDate]
+    D --> D6[status]
+
+    B5 -->|Role: Admin / Vehicle Manager / Customer| B
+    C13 -->|References Users.id| B
+    D2 -->|References Users.id| B
+    D3 -->|References Vehicles.id| C

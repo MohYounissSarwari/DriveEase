@@ -1,0 +1,46 @@
+erDiagram
+
+    USER ||--o{ VEHICLE : manages
+
+    USER ||--o{ RENTAL : creates
+
+    VEHICLE ||--o{ RENTAL : receives
+
+    USER {
+        int id PK
+        string fullName
+        string email UK
+        string password
+        string role
+        datetime createdAt
+        datetime updatedAt
+    }
+
+    VEHICLE {
+        int id PK
+        string name
+        string brand
+        string model
+        int year
+        string category
+        string transmission
+        string fuelType
+        decimal dailyPrice
+        boolean availability
+        string description
+        string image
+        int managerId FK
+        datetime createdAt
+        datetime updatedAt
+    }
+
+    RENTAL {
+        int id PK
+        int customerId FK
+        int vehicleId FK
+        date startDate
+        date endDate
+        string status
+        datetime createdAt
+        datetime updatedAt
+    }

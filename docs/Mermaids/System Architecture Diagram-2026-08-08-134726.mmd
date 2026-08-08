@@ -1,0 +1,34 @@
+flowchart TD
+
+    A[Users]
+
+    A --> B[React Frontend]
+
+    B --> C[React Router]
+    B --> D[Axios API Client]
+    B --> E[Tailwind CSS]
+
+    D --> F[Node.js + Express Backend]
+
+    F --> G[Authentication Middleware]
+    F --> H[Role Authorization Middleware]
+
+    F --> I[Auth Controller]
+    F --> J[Vehicle Controller]
+    F --> K[Rental Controller]
+    F --> L[Admin Controller]
+
+    I --> M[Sequelize ORM]
+    J --> M
+    K --> M
+    L --> M
+
+    M --> N[(PostgreSQL Database)]
+
+    F --> O[Multer File Upload]
+
+    O --> P[Vehicle Images]
+
+    N --> Q[Users]
+    N --> R[Vehicles]
+    N --> S[Rentals]
